@@ -27,19 +27,47 @@ Spring Boot・MyBatis・Thymeleafを用いて開発した、
 登録したレシピ名横の「＋」ボタンを押下すると、材料・調理手順・調理結果管理ボタンが表示されます。  
 調理結果管理ボタンを押下すると調理結果管理画面に遷移します。
 
+#### レシピ一覧画面
+
+![レシピ一覧画面](image-1.png)
+
+#### レシピ新規登録
+
+![レシピ新規登録](image-9.png)
+
+#### アコーディオン展開後
+
+![アコーディオン展開後](image-2.png)
+
 ### 2. 材料管理
 
 レシピ一覧画面から対象レシピを展開すると、材料の追加・編集・削除が可能です。
+
+![2. 材料管理](image-10.png)
 
 ### 3. 調理手順管理
 
 調理手順では工程ごとの内容を管理できます。  
 手順の追加・編集・削除が可能です。
 
+![3. 調理手順管理](image-11.png)
+
 ### 4. 調理結果管理
 
 調理結果管理画面では、調理日・評価・メモなどの調理結果を登録できます。  
 登録した調理結果の確認・編集・削除が可能です。
+
+#### 調理結果一覧
+
+![調理結果一覧](image-6.png)
+
+#### 調理結果新規登録
+
+![調理結果新規登録](image-8.png)
+
+#### アコーディオン展開後
+
+![アコーディオン展開後](image-7.png)
 
 ## Release
 
@@ -89,37 +117,7 @@ Spring Boot・MyBatis・Thymeleafを用いて開発した、
 | Validation    | 入力チェック                 |
 | Exception処理 | 共通例外処理によるエラー制御 |
 
-## 5. 画面構成
-
-### レシピ一覧画面
-
-#### TOP画面
-
-![alt text](image-1.png)
-
-#### アコーディオン展開後
-
-![alt text](image-2.png)
-
-##### レシピ新規登録
-
-![alt text](image-9.png)
-
-### 調理結果画面
-
-#### TOP画面
-
-![alt text](image-6.png)
-
-#### 調理結果新規登録
-
-![alt text](image-8.png)
-
-#### アコーディオン展開後
-
-![alt text](image-7.png)
-
-## 6. システムフロー
+## 5. システムフロー
 
 ```mermaid
 flowchart LR
@@ -151,7 +149,7 @@ flowchart LR
     B -->|Model設定<br>View返却| A
 ```
 
-## 7. アプリケーション構成
+## 6. アプリケーション構成
 
 ### レイヤー構成
 
@@ -233,7 +231,7 @@ B --> A
 
 ```
 
-## 8. データベース設計
+## 7. データベース設計
 
 ### ER図
 
@@ -343,7 +341,7 @@ erDiagram
 | 105 | [システムフロー](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2FTakeshiUeta%2FCurryRecipeManager%2Frefs%2Fheads%2Fmain%2FCurryRecipeManager%2Fdocs%2F01_design%2F105%25E3%2582%25B7%25E3%2582%25B9%25E3%2583%2586%25E3%2583%25A0%25E3%2583%2595%25E3%2583%25AD%25E3%2583%25BC.xlsx&wdOrigin=BROWSELINK)                  | 主要処理フロー                 |
 | 106 | [フォルダ構成](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2FTakeshiUeta%2FCurryRecipeManager%2Frefs%2Fheads%2Fmain%2FCurryRecipeManager%2Fdocs%2F01_design%2F106%25E3%2583%2595%25E3%2582%25A9%25E3%2583%25AB%25E3%2583%2580%25E6%25A7%258B%25E6%2588%2590.xlsx&wdOrigin=BROWSELINK)                                   | プロジェクト構成               |
 
-## 9. 設計・実装で工夫した点
+## 8. 設計・実装で工夫した点
 
 ### レイヤードアーキテクチャ
 
@@ -398,7 +396,7 @@ Bootstrapを利用し、以下のUI改善を行いました。
 
 画面操作性と視認性を考慮した画面設計を行いました。
 
-## 10. Git運用
+## 9. Git運用
 
 本プロジェクトでは、Git Flowを参考にしたブランチ運用を行いました。
 
@@ -416,7 +414,8 @@ main
     ├─feature/validation
     ├─feature/exception
     ├─feature/delete-confirm
-    └─feature/h2-file-mode
+    ├─feature/h2-file-mode
+    └─feature/docker-support
 ```
 
 ### 運用内容
@@ -427,7 +426,7 @@ main
 - 完成した機能をdevelopへ統合
 - 安定版をmainへ反映する運用を実施
 
-## 11. 起動方法
+## 10. 起動方法
 
 ### 前提環境
 
@@ -455,7 +454,7 @@ CurryRecipeManager/data/
 http://localhost:8080/recipe/sc101recipe-list
 ```
 
-## 12. 今後の改善予定
+## 11. 今後の改善予定
 
 ### Version 1.1（機能拡張・品質改善）
 
@@ -477,7 +476,7 @@ http://localhost:8080/recipe/sc101recipe-list
 - REST API化
 - クラウド環境への再デプロイ
 
-## 13. 学習・技術的な挑戦
+## 12. 学習・技術的な挑戦
 
 本プロジェクトでは以下の点を意識しました。
 
