@@ -29,28 +29,28 @@ Spring Boot・MyBatis・Thymeleafを用いて開発した、
 
 #### レシピ一覧画面
 
-![レシピ一覧画面](image-1.png)
+![レシピ一覧画面](image/image-1.png)
 
 #### レシピ新規登録
 
-![レシピ新規登録](image-9.png)
+![レシピ新規登録](image/image-9.png)
 
 #### アコーディオン展開後
 
-![アコーディオン展開後](image-2.png)
+![アコーディオン展開後](image/image-2.png)
 
 ### 2. 材料管理
 
 レシピ一覧画面から対象レシピを展開すると、材料の追加・編集・削除が可能です。
 
-![2. 材料管理](image-10.png)
+![2. 材料管理](image/image-10.png)
 
 ### 3. 調理手順管理
 
 調理手順では工程ごとの内容を管理できます。  
 手順の追加・編集・削除が可能です。
 
-![3. 調理手順管理](image-11.png)
+![3. 調理手順管理](image/image-11.png)
 
 ### 4. 調理結果管理
 
@@ -59,15 +59,15 @@ Spring Boot・MyBatis・Thymeleafを用いて開発した、
 
 #### 調理結果一覧
 
-![調理結果一覧](image-6.png)
+![調理結果一覧](image/image-6.png)
 
 #### 調理結果新規登録
 
-![調理結果新規登録](image-8.png)
+![調理結果新規登録](image/image-8.png)
 
 #### アコーディオン展開後
 
-![アコーディオン展開後](image-7.png)
+![アコーディオン展開後](image/image-7.png)
 
 ## Release
 
