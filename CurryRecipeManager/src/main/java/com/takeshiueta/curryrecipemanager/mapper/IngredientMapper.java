@@ -28,4 +28,7 @@ public interface IngredientMapper {
 
 	/** 材料1件削除 */
 	public void deleteOne(Integer id);
+	
+	/**レシピIdと紐付く材料全件削除*/
+	public void deleteByRecipeId(Integer recipeId);
 }

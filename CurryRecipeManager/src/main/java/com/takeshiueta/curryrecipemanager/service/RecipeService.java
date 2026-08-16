@@ -15,6 +15,7 @@ import com.takeshiueta.curryrecipemanager.entity.RecipeStep;
 import com.takeshiueta.curryrecipemanager.form.IngredientForm;
 import com.takeshiueta.curryrecipemanager.form.RecipeForm;
 import com.takeshiueta.curryrecipemanager.form.RecipeStepForm;
+import com.takeshiueta.curryrecipemanager.mapper.CookingResultMapper;
 import com.takeshiueta.curryrecipemanager.mapper.IngredientMapper;
 import com.takeshiueta.curryrecipemanager.mapper.RecipeMapper;
 import com.takeshiueta.curryrecipemanager.mapper.RecipeStepMapper;
@@ -33,9 +34,13 @@ public class RecipeService {
 	/** 調理手順マッパー */
 	@Autowired
 	private RecipeStepMapper recipeStepMapper;
+	/** 調理結果マッパー */
+	@Autowired
+	private CookingResultMapper cookingResultMapper;
 	/** Modelマッパー(オブジェクト変換) */
 	@Autowired
 	private ModelMapper modelMapper;
+
 	/** レシピ一覧作成 */
 	public RecipeListDto createRecipeListDto() {
 		// レシピ情報一覧
@@ -98,6 +103,23 @@ public class RecipeService {
 		// FormをEntityに変換
 		Recipe entity = modelMapper.map(form, Recipe.class);
 		recipeMapper.insertOne(entity);
+	}
+
+	/** レシピ更新 */
+	@Transactional
+	public void recipeUpdate(RecipeForm form) {
+		// FormをEntityに変換
+		Recipe entity = modelMapper.map(form, Recipe.class);
+		recipeMapper.updateOne(entity);
+	}
+
+	/** レシピidに紐付く全てのレコードを削除 */
+	@Transactional
+	public void recipeDelete(Integer id) {
+		ingredientMapper.deleteByRecipeId(id);
+		recipeStepMapper.deleteByRecipeId(id);
+		cookingResultMapper.deleteByRecipeId(id);
+		recipeMapper.deleteOne(id);
 	}
 
 	/** 材料登録 */
@@ -177,7 +199,7 @@ public class RecipeService {
 		exForm.setAmount(amount);
 		exForm.setUnit(unit);
 	}
-	
+
 	/** 調理手順フォームに入力値をセットする（登録バリデーション用） */
 	public void restoreValidationInput(RecipeStepForm form, RecipeListDto recipeList) {
 		// レシピId

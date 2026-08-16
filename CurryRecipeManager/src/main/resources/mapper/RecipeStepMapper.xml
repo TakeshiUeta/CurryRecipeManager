@@ -21,7 +21,8 @@
 		SELECT *
 		FROM recipe_step
 		WHERE
-		id = #{id}
+		id
+		= #{id}
 	</select>
 
 	<!--レシピidと紐付いている調理手順を取得 -->
@@ -54,7 +55,8 @@
 	<update id="updateOne">
 		UPDATE recipe_step set
 		step_no = #{stepNo},
-		content = #{content}
+		content =
+		#{content}
 		WHERE id = #{id}
 	</update>
 
@@ -63,4 +65,11 @@
 		DELETE FROM recipe_step
 		WHERE id = #{id}
 	</delete>
+
+	<!--レシピIdと紐付く調理手順全件削除 -->
+	<delete id="deleteByRecipeId">
+		DELETE FROM recipe_step
+		WHERE recipe_id = #{recipeId}
+	</delete>
+
 </mapper>

@@ -69,4 +69,11 @@
 		DELETE FROM cooking_result
 		WHERE id = #{id}
 	</delete>
+	
+	<!--レシピIdと紐付く調理結果全件削除 -->
+	<delete id="deleteByRecipeId">
+		DELETE FROM cooking_result
+		WHERE recipe_id = #{recipeId}
+	</delete>
+	
 </mapper>

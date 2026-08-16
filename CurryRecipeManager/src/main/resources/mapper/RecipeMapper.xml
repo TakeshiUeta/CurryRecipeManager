@@ -36,7 +36,8 @@
 	<!--id存在チェック -->
 	<select id="countRecipeById" resultType="int">
 		SELECT COUNT(*)
-		FROM recipe
+		FROM
+		recipe
 		WHERE id = #{recipeId}
 	</select>
 
@@ -64,4 +65,21 @@
 		#{evaluation}
 		)
 	</insert>
+
+	<!--レシピ1件更新 -->
+	<update id="updateOne">
+		UPDATE recipe SET
+		recipe_name = #{recipeName}
+		,cooking_time = #{cookingTime}
+		,evaluation = #{evaluation}
+		,created_at = #{createdAt}
+		,updated_at = #{updatedAt}
+		WHERE id = #{id}
+	</update>
+
+	<!--レシピ1件削除 -->
+	<delete id="deleteOne">
+		DELETE FROM recipe WHERE id = #{id}
+	</delete>
+
 </mapper>

@@ -67,6 +67,36 @@ public class RecipeController {
 		return "redirect:/recipe/sc101recipe-list";
 	}
 
+	// レシピ更新
+	@PostMapping("/update")
+	public String postRecipeUpdate(@Valid @ModelAttribute("recipeForm") RecipeForm form, BindingResult result,
+			Model model) {
+		// バリデーション
+		if (result.hasErrors()) {
+			// レシピ一覧
+			RecipeListDto recipeList = recipeService.createRecipeListDto();
+			model.addAttribute("recipeList", recipeList);
+			// 登録フォーム
+			model.addAttribute("recipeForm", form);
+			// 画面遷移
+			return "recipe/sc101recipe-list";
+		}
+		// 画面遷移
+		return "redirect:/recipe/sc101recipe-list";
+	}
+
+	// レシピidに紐付く全てのレコードを削除
+	@PostMapping("/delete")
+	public String postRecipeDelete(Integer id) {
+		// レシピId存在チェック
+		commonService.checkRecipeExists(id);
+
+		// 削除
+		recipeService.recipeDelete(id);
+		// 画面遷移
+		return "redirect:/recipe/sc101recipe-list";
+	}
+
 	// 材料登録
 	@PostMapping("/ingredient/insert")
 	public String postIngredientInsert(@Valid @ModelAttribute("ingredientForm") IngredientForm form,
@@ -93,7 +123,7 @@ public class RecipeController {
 				// 単位
 				recipe.getIngredientForm().setUnitError(result.getFieldError("unit").getDefaultMessage());
 			}
-			//レシピ一覧
+			// レシピ一覧
 			model.addAttribute("recipeList", recipeList);
 			// レシピ登録フォーム
 			model.addAttribute("recipeForm", new RecipeForm());
@@ -101,9 +131,9 @@ public class RecipeController {
 			model.addAttribute("openRecipeId", form.getRecipeId());
 			return "recipe/sc101recipe-list";
 		}
-		//レシピId存在チェック
+		// レシピId存在チェック
 		commonService.checkRecipeExists(form.getRecipeId());
-		
+
 		// 登録
 		recipeService.ingredientInsert(form);
 		// 画面遷移
@@ -142,7 +172,7 @@ public class RecipeController {
 					break; // 見つかったら終了
 				}
 			}
-			//レシピ一覧
+			// レシピ一覧
 			model.addAttribute("recipeList", recipeList);
 			// レシピ登録フォーム
 			model.addAttribute("recipeForm", new RecipeForm());
@@ -151,7 +181,7 @@ public class RecipeController {
 			// 画面遷移
 			return "recipe/sc101recipe-list";
 		}
-		//レシピId存在チェック
+		// レシピId存在チェック
 		commonService.checkRecipeExists(form.getRecipeId());
 
 		// 更新
@@ -163,7 +193,7 @@ public class RecipeController {
 	// 材料削除
 	@PostMapping("/ingredient/delete")
 	public String postIngredientDelete(Integer id, Integer recipeId) {
-		//レシピId存在チェック
+		// レシピId存在チェック
 		commonService.checkRecipeExists(recipeId);
 
 		// 削除
@@ -193,7 +223,7 @@ public class RecipeController {
 				// 調理内容
 				recipe.getRecipeStepForm().setContentError(result.getFieldError("content").getDefaultMessage());
 			}
-			//レシピ一覧
+			// レシピ一覧
 			model.addAttribute("recipeList", recipeList);
 			// レシピ登録フォーム
 			model.addAttribute("recipeForm", new RecipeForm());
@@ -202,7 +232,7 @@ public class RecipeController {
 			// 画面遷移
 			return "recipe/sc101recipe-list";
 		}
-		//レシピId存在チェック
+		// レシピId存在チェック
 		commonService.checkRecipeExists(form.getRecipeId());
 
 		// 登録
@@ -243,7 +273,7 @@ public class RecipeController {
 					break;// 見つかったら終了
 				}
 			}
-			//レシピ一覧
+			// レシピ一覧
 			model.addAttribute("recipeList", recipeList);
 			// レシピ登録フォーム
 			model.addAttribute("recipeForm", new RecipeForm());
@@ -252,7 +282,7 @@ public class RecipeController {
 			// 画面遷移
 			return "recipe/sc101recipe-list";
 		}
-		//レシピId存在チェック
+		// レシピId存在チェック
 		commonService.checkRecipeExists(form.getRecipeId());
 
 		// 更新
@@ -264,7 +294,7 @@ public class RecipeController {
 	// 調理手順削除
 	@PostMapping("/recipeStep/delete")
 	public String postRecipeStepDelete(Integer id, Integer recipeId) {
-		//レシピId存在チェック
+		// レシピId存在チェック
 		commonService.checkRecipeExists(recipeId);
 
 		// 削除

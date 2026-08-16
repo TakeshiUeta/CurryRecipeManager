@@ -27,11 +27,11 @@
 
 	<!--レシピidと紐付いている材料を取得 -->
 	<select id="findByRecipeId" resultMap="ingredient">
-	    SELECT *
-	    FROM ingredient
-	    WHERE recipe_id = #{recipeId}
+		SELECT *
+		FROM ingredient
+		WHERE recipe_id = #{recipeId}
 	</select>
-		
+
 	<!--材料全件表示 -->
 	<select id="findAll" resultMap="ingredient">
 		SELECT * FROM ingredient
@@ -55,7 +55,8 @@
 	<!--材料1件更新 -->
 	<update id="updateOne">
 		UPDATE ingredient SET
-		ingredient_name = #{ingredientName},
+		ingredient_name =
+		#{ingredientName},
 		amount = #{amount},
 		unit = #{unit}
 		WHERE
@@ -66,5 +67,10 @@
 	<delete id="deleteOne">
 		DELETE FROM ingredient WHERE id = #{id}
 	</delete>
-			
+
+	<!--レシピIdと紐付く材料全件削除 -->
+	<delete id="deleteByRecipeId">
+		DELETE FROM ingredient WHERE recipe_id = #{recipeId}
+	</delete>
+
 </mapper>

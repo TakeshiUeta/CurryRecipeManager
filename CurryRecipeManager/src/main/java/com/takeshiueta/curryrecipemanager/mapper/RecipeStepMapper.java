@@ -26,4 +26,7 @@ public interface RecipeStepMapper {
 
 	/** 調理手順削除 */
 	public void deleteOne(Integer id);
+	
+	/**レシピIdと紐付く調理手順全件削除*/
+	public void deleteByRecipeId (Integer recipeId);
 }

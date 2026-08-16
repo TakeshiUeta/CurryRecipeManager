@@ -15,7 +15,7 @@ public interface RecipeMapper {
 	/** レシピ名だけ取得 */
 	public String findRecipeNameById(Integer id);
 
-	/**id存在チェック*/
+	/** id存在チェック */
 	public Integer countRecipeById(Integer id);
 
 	/** レシピID一覧取得 */
@@ -26,4 +26,10 @@ public interface RecipeMapper {
 
 	/** レシピ登録 */
 	public void insertOne(Recipe recipe);
+
+	/** レシピ1件更新 */
+	public void updateOne(Recipe recipe);
+
+	/** レシピ1件削除 */
+	public void deleteOne(Integer id);
 }

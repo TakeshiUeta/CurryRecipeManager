@@ -26,4 +26,8 @@ public interface CookingResultMapper {
 
 	/** 調理結果削除 */
 	public void deleteOne(Integer id);
+
+	/** レシピIdと紐付く調理結果全件削除 */
+	public void deleteByRecipeId(Integer recipeId);
+
 }
