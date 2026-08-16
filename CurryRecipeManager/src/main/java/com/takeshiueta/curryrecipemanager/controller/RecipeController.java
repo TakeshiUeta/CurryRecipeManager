@@ -45,6 +45,9 @@ public class RecipeController {
 		model.addAttribute("recipeUpdateForm", new RecipeForm());
 		// アコーディオン開閉用レシピId
 		model.addAttribute("openRecipeId", openRecipeId);
+		//バリデーションエラーフラグ（レシピ編集フォーム表示保持）
+		boolean editMode = false;
+		model.addAttribute("editMode", editMode);
 		// 画面遷移
 		return "recipe/sc101recipe-list";
 	}
@@ -62,6 +65,9 @@ public class RecipeController {
 			model.addAttribute("recipeForm", form);
 			// レシピ更新用フォーム
 			model.addAttribute("recipeUpdateForm", new RecipeForm());
+			//バリデーションエラーフラグ（レシピ編集フォーム表示保持）
+			boolean editMode = false;
+			model.addAttribute("editMode", editMode);
 			// 画面遷移
 			return "recipe/sc101recipe-list";
 		}
@@ -86,6 +92,9 @@ public class RecipeController {
 			model.addAttribute("recipeUpdateForm", form);
 			// アコーディオン用レシピIDを保持
 			model.addAttribute("openRecipeId", form.getId());
+			//バリデーションエラーフラグ（レシピ編集フォーム表示保持）
+			boolean editMode = true;
+			model.addAttribute("editMode", editMode);
 			// 画面遷移
 			return "recipe/sc101recipe-list";
 		}
@@ -144,6 +153,10 @@ public class RecipeController {
 			model.addAttribute("recipeUpdateForm", new RecipeForm());
 			// アコーディオン用レシピIDを保持
 			model.addAttribute("openRecipeId", form.getRecipeId());
+			//バリデーションエラーフラグ（レシピ編集フォーム表示保持）
+			boolean editMode = false;
+			model.addAttribute("editMode", editMode);
+			//画面遷移
 			return "recipe/sc101recipe-list";
 		}
 		// レシピId存在チェック
@@ -195,6 +208,9 @@ public class RecipeController {
 			model.addAttribute("recipeUpdateForm", new RecipeForm());
 			// アコーディオン用レシピIDを保持
 			model.addAttribute("openRecipeId", form.getRecipeId());
+			//バリデーションエラーフラグ（レシピ編集フォーム表示保持）
+			boolean editMode = false;
+			model.addAttribute("editMode", editMode);
 			// 画面遷移
 			return "recipe/sc101recipe-list";
 		}
@@ -248,6 +264,9 @@ public class RecipeController {
 			model.addAttribute("recipeUpdateForm", new RecipeForm());
 			// アコーディオン用レシピIDを保持
 			model.addAttribute("openRecipeId", form.getRecipeId());
+			//バリデーションエラーフラグ（レシピ編集フォーム表示保持）
+			boolean editMode = false;
+			model.addAttribute("editMode", editMode);
 			// 画面遷移
 			return "recipe/sc101recipe-list";
 		}
@@ -300,6 +319,9 @@ public class RecipeController {
 			model.addAttribute("recipeUpdateForm", new RecipeForm());
 			// アコーディオン用レシピIDを保持
 			model.addAttribute("openRecipeId", form.getRecipeId());
+			//バリデーションエラーフラグ（レシピ編集フォーム表示保持）
+			boolean editMode = false;
+			model.addAttribute("editMode", editMode);
 			// 画面遷移
 			return "recipe/sc101recipe-list";
 		}

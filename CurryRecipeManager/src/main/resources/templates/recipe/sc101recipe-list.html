@@ -47,7 +47,10 @@
           th:id="'recipe-' + ${recipe.id}"
         >
           <div class="card-body">
-            <div th:id="'recipe-detail-' + ${recipe.id}">
+            <div
+              th:id="'recipe-detail-' + ${recipe.id}"
+              th:style="${editMode and openRecipeId == recipe.id} ? 'display:none' : 'display:block'"
+            >
               <p class="card-text">
                 調理時間： 🕒 <span th:text="${recipe.cookingTime}"></span> 分
               </p>
@@ -369,7 +372,10 @@
               </form>
             </div>
             <!-- レシピ基本情報編集 -->
-            <div th:id="'recipe-edit-' + ${recipe.id}" style="display: none">
+            <div
+              th:id="'recipe-edit-' + ${recipe.id}"
+              th:style="${editMode and openRecipeId == recipe.id} ? 'display:block' : 'display:none'"
+            >
               <h5 class="border-bottom pb-2 mt-4">基本情報編集</h5>
               <form
                 th:action="@{/recipe/update}"
@@ -391,6 +397,7 @@
                     th:field="*{recipeName}"
                     class="form-control"
                   />
+                  <div class="text-danger" th:errors="*{recipeName}"></div>
                 </div>
 
                 <div class="mb-3">
@@ -401,6 +408,7 @@
                     th:field="*{cookingTime}"
                     class="form-control"
                   />
+                  <div class="text-danger" th:errors="*{cookingTime}"></div>
                 </div>
 
                 <div class="mb-3">
