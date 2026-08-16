@@ -72,8 +72,6 @@
 		recipe_name = #{recipeName}
 		,cooking_time = #{cookingTime}
 		,evaluation = #{evaluation}
-		,created_at = #{createdAt}
-		,updated_at = #{updatedAt}
 		WHERE id = #{id}
 	</update>
 

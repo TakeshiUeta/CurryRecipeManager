@@ -39,9 +39,11 @@ public class RecipeController {
 		// レシピ一覧
 		RecipeListDto recipeList = recipeService.createRecipeListDto();
 		model.addAttribute("recipeList", recipeList);
-		// 登録フォーム
+		// 新規登録用フォーム
 		model.addAttribute("recipeForm", new RecipeForm());
-		// 開くレシピID
+		// レシピ更新用フォーム
+		model.addAttribute("recipeUpdateForm", new RecipeForm());
+		// アコーディオン開閉用レシピId
 		model.addAttribute("openRecipeId", openRecipeId);
 		// 画面遷移
 		return "recipe/sc101recipe-list";
@@ -58,6 +60,8 @@ public class RecipeController {
 			model.addAttribute("recipeList", recipeList);
 			// 登録フォーム
 			model.addAttribute("recipeForm", form);
+			// レシピ更新用フォーム
+			model.addAttribute("recipeUpdateForm", new RecipeForm());
 			// 画面遷移
 			return "recipe/sc101recipe-list";
 		}
@@ -69,7 +73,7 @@ public class RecipeController {
 
 	// レシピ更新
 	@PostMapping("/update")
-	public String postRecipeUpdate(@Valid @ModelAttribute("recipeForm") RecipeForm form, BindingResult result,
+	public String postRecipeUpdate(@Valid @ModelAttribute("recipeUpdateForm") RecipeForm form, BindingResult result,
 			Model model) {
 		// バリデーション
 		if (result.hasErrors()) {
@@ -77,12 +81,21 @@ public class RecipeController {
 			RecipeListDto recipeList = recipeService.createRecipeListDto();
 			model.addAttribute("recipeList", recipeList);
 			// 登録フォーム
-			model.addAttribute("recipeForm", form);
+			model.addAttribute("recipeForm", new RecipeForm());
+			// レシピ更新用フォーム
+			model.addAttribute("recipeUpdateForm", form);
+			// アコーディオン用レシピIDを保持
+			model.addAttribute("openRecipeId", form.getId());
 			// 画面遷移
 			return "recipe/sc101recipe-list";
 		}
+		// レシピId存在チェック
+		commonService.checkRecipeExists(form.getId());
+
+		//更新
+		recipeService.recipeUpdate(form);
 		// 画面遷移
-		return "redirect:/recipe/sc101recipe-list";
+		return "redirect:/recipe/sc101recipe-list?openRecipeId=" + form.getId();
 	}
 
 	// レシピidに紐付く全てのレコードを削除
@@ -127,7 +140,9 @@ public class RecipeController {
 			model.addAttribute("recipeList", recipeList);
 			// レシピ登録フォーム
 			model.addAttribute("recipeForm", new RecipeForm());
-			// 開くレシピIDを保持
+			// レシピ更新用フォーム
+			model.addAttribute("recipeUpdateForm", new RecipeForm());
+			// アコーディオン用レシピIDを保持
 			model.addAttribute("openRecipeId", form.getRecipeId());
 			return "recipe/sc101recipe-list";
 		}
@@ -176,7 +191,9 @@ public class RecipeController {
 			model.addAttribute("recipeList", recipeList);
 			// レシピ登録フォーム
 			model.addAttribute("recipeForm", new RecipeForm());
-			// 開くレシピIDを保持
+			// レシピ更新用フォーム
+			model.addAttribute("recipeUpdateForm", new RecipeForm());
+			// アコーディオン用レシピIDを保持
 			model.addAttribute("openRecipeId", form.getRecipeId());
 			// 画面遷移
 			return "recipe/sc101recipe-list";
@@ -227,7 +244,9 @@ public class RecipeController {
 			model.addAttribute("recipeList", recipeList);
 			// レシピ登録フォーム
 			model.addAttribute("recipeForm", new RecipeForm());
-			// 開くレシピIDを保持
+			// レシピ更新用フォーム
+			model.addAttribute("recipeUpdateForm", new RecipeForm());
+			// アコーディオン用レシピIDを保持
 			model.addAttribute("openRecipeId", form.getRecipeId());
 			// 画面遷移
 			return "recipe/sc101recipe-list";
@@ -277,7 +296,9 @@ public class RecipeController {
 			model.addAttribute("recipeList", recipeList);
 			// レシピ登録フォーム
 			model.addAttribute("recipeForm", new RecipeForm());
-			// 開くレシピIDを保持
+			// レシピ更新用フォーム
+			model.addAttribute("recipeUpdateForm", new RecipeForm());
+			// アコーディオン用レシピIDを保持
 			model.addAttribute("openRecipeId", form.getRecipeId());
 			// 画面遷移
 			return "recipe/sc101recipe-list";

@@ -47,328 +47,406 @@
           th:id="'recipe-' + ${recipe.id}"
         >
           <div class="card-body">
-            <p class="card-text">
-              調理時間： 🕒 <span th:text="${recipe.cookingTime}"></span> 分
-            </p>
-            <p class="card-text">
-              評価： ⭐
-              <span
-                class="badge bg-warning text-dark"
-                th:if="${recipe.evaluation == 5}"
-                >★★★★★</span
-              >
-              <span
-                class="badge bg-warning text-dark"
-                th:if="${recipe.evaluation == 4}"
-                >★★★★☆</span
-              >
-              <span
-                class="badge bg-warning text-dark"
-                th:if="${recipe.evaluation == 3}"
-                >★★★☆☆</span
-              >
-              <span
-                class="badge bg-warning text-dark"
-                th:if="${recipe.evaluation == 2}"
-                >★★☆☆☆</span
-              >
-              <span
-                class="badge bg-warning text-dark"
-                th:if="${recipe.evaluation == 1}"
-                >★☆☆☆☆</span
-              >
-            </p>
-
-            <form
-              th:action="@{/cooking-result/sc102cooking-result}"
-              method="get"
-              class="d-inline"
-            >
-              <input type="hidden" name="recipeId" th:value="${recipe.id}" />
-              <button
-                type="submit"
-                class="btn btn-success recipe-action-button"
-              >
-                調理結果
-              </button>
-            </form>
-
-            <!-- 材料一覧 -->
-            <h5 class="border-bottom pb-2 mt-4">🥕 材料一覧</h5>
-            <div
-              class="d-flex align-items-start gap-2 mb-2 flex-wrap"
-              th:each="ingredient : ${recipe.ingredients}"
-            >
-              <!-- 材料更新 -->
-              <form
-                class="d-flex align-items-center gap-2"
-                th:action="@{/recipe/ingredient/update}"
-                method="post"
-              >
-                <input type="hidden" name="id" th:value="${ingredient.id}" />
-                <input
-                  type="hidden"
-                  name="recipeId"
-                  th:value="${ingredient.recipeId}"
-                />
-                <div class="col-auto">
-                  <div>
-                    <input
-                      class="form-control ingredient-name-input"
-                      type="text"
-                      name="ingredientName"
-                      th:value="${ingredient.ingredientName}"
-                      placeholder="材料名"
-                    />
-                  </div>
-                  <div
-                    class="text-danger error-message"
-                    th:text="${ingredient.ingredientNameError}"
-                  ></div>
-                </div>
-                <div class="col-auto">
-                  <div>
-                    <input
-                      class="form-control ingredient-amount-input"
-                      name="amount"
-                      th:value="${ingredient.amount}"
-                      placeholder="分量"
-                    />
-                  </div>
-                  <div
-                    class="text-danger error-message"
-                    th:text="${ingredient.amountError}"
-                  ></div>
-                </div>
-                <div class="col-auto">
-                  <div>
-                    <input
-                      class="form-control ingredient-unit-input"
-                      name="unit"
-                      th:value="${ingredient.unit}"
-                      placeholder="単位"
-                    />
-                  </div>
-                  <div
-                    class="text-danger error-message"
-                    th:text="${ingredient.unitError}"
-                  ></div>
-                </div>
-                <div class="col-auto align-self-center">
-                  <button
-                    type="submit"
-                    class="btn btn-primary btn-sm recipe-action-button"
-                  >
-                    保存
-                  </button>
-                </div>
-              </form>
-              <form
-                class="align-self-center"
-                th:action="@{/recipe/ingredient/delete}"
-                onsubmit="return confirm('この材料を削除しますか？');"
-                method="post"
-              >
-                <input type="hidden" name="id" th:value="${ingredient.id}" />
-                <input
-                  type="hidden"
-                  name="recipeId"
-                  th:value="${ingredient.recipeId}"
-                />
-                <button
-                  type="submit"
-                  class="btn btn-danger btn-sm recipe-action-button"
+            <div th:id="'recipe-detail-' + ${recipe.id}">
+              <p class="card-text">
+                調理時間： 🕒 <span th:text="${recipe.cookingTime}"></span> 分
+              </p>
+              <p class="card-text">
+                評価： ⭐
+                <span
+                  class="badge bg-warning text-dark"
+                  th:if="${recipe.evaluation == 5}"
+                  >★★★★★</span
                 >
-                  削除
-                </button>
-              </form>
-            </div>
-            <!-- 材料追加 -->
-            <form
-              class="d-flex align-items-start gap-2"
-              th:action="@{/recipe/ingredient/insert}"
-              method="post"
-            >
-              <input
-                type="hidden"
-                name="recipeId"
-                th:value="${recipe.ingredientForm.recipeId}"
-              />
-              <div class="col-auto ingredient-field">
-                <input
-                  class="form-control ingredient-name-input"
-                  type="text"
-                  name="ingredientName"
-                  th:value="${recipe.ingredientForm.ingredientName}"
-                  placeholder="材料名"
-                />
-                <div
-                  class="text-danger error-message"
-                  th:text="${recipe.ingredientForm.ingredientNameError}"
-                ></div>
-              </div>
-              <div class="col-auto ingredient-field">
-                <input
-                  class="form-control ingredient-amount-input"
-                  type="text"
-                  name="amount"
-                  th:value="${recipe.ingredientForm.amount}"
-                  placeholder="分量"
-                />
-                <div
-                  class="text-danger error-message"
-                  th:text="${recipe.ingredientForm.amountError}"
-                ></div>
-              </div>
-              <div class="col-auto ingredient-field">
-                <input
-                  class="form-control ingredient-unit-input"
-                  type="text"
-                  name="unit"
-                  th:value="${recipe.ingredientForm.unit}"
-                  placeholder="単位"
-                />
-                <div
-                  class="text-danger error-message"
-                  th:text="${recipe.ingredientForm.unitError}"
-                ></div>
-              </div>
-              <div class="col-auto button-field">
+                <span
+                  class="badge bg-warning text-dark"
+                  th:if="${recipe.evaluation == 4}"
+                  >★★★★☆</span
+                >
+                <span
+                  class="badge bg-warning text-dark"
+                  th:if="${recipe.evaluation == 3}"
+                  >★★★☆☆</span
+                >
+                <span
+                  class="badge bg-warning text-dark"
+                  th:if="${recipe.evaluation == 2}"
+                  >★★☆☆☆</span
+                >
+                <span
+                  class="badge bg-warning text-dark"
+                  th:if="${recipe.evaluation == 1}"
+                  >★☆☆☆☆</span
+                >
+              </p>
+              <form
+                th:action="@{/cooking-result/sc102cooking-result}"
+                method="get"
+                class="d-inline"
+              >
+                <input type="hidden" name="recipeId" th:value="${recipe.id}" />
                 <button
                   type="submit"
                   class="btn btn-success recipe-action-button"
                 >
-                  材料追加
+                  調理結果
                 </button>
-              </div>
-            </form>
-            <!-- 調理手順一覧 -->
-            <h5 class="border-bottom pb-2 mt-4">🍛 調理手順</h5>
-            <div
-              class="d-flex align-items-start gap-2 mb-2 flex-wrap"
-              th:each="step : ${recipe.recipeSteps}"
-            >
-              <!-- 調理手順更新 -->
-              <form
-                class="d-flex align-items-center gap-2"
-                th:action="@{/recipe/recipeStep/update}"
-                method="post"
-              >
-                <input type="hidden" name="id" th:value="${step.id}" />
-                <input
-                  type="hidden"
-                  name="recipeId"
-                  th:value="${step.recipeId}"
-                  placeholder="レシピID"
-                />
-                <div class="col-auto">
-                  <div>
-                    <input
-                      class="form-control recipe-step-number"
-                      type="number"
-                      name="stepNo"
-                      th:value="${step.stepNo}"
-                      placeholder="手順番号"
-                    />
-                  </div>
-                  <div
-                    class="text-danger error-message"
-                    th:text="${step.stepNoError}"
-                  ></div>
-                </div>
-                <div class="col-auto">
-                  <div>
-                    <textarea
-                      class="form-control recipe-step-content"
-                      name="content"
-                      th:text="${step.content}"
-                      placeholder="手順内容"
-                    ></textarea>
-                  </div>
-                  <div
-                    class="text-danger error-message"
-                    th:text="${step.contentError}"
-                  ></div>
-                </div>
-                <div class="col-auto align-self-center">
-                  <button
-                    type="submit"
-                    class="btn btn-primary btn-sm recipe-action-button"
-                  >
-                    保存
-                  </button>
-                </div>
               </form>
-              <form
-                class="align-self-center"
-                onsubmit="return confirm('手順を削除しますか？');"
-                th:action="@{/recipe/recipeStep/delete}"
-                method="post"
+
+              <!-- 材料一覧 -->
+              <h5 class="border-bottom pb-2 mt-4">🥕 材料一覧</h5>
+              <div
+                class="d-flex align-items-start gap-2 mb-2 flex-wrap"
+                th:each="ingredient : ${recipe.ingredients}"
               >
-                <input type="hidden" name="id" th:value="${step.id}" />
-                <input
-                  type="hidden"
-                  name="recipeId"
-                  th:value="${step.recipeId}"
-                />
-                <div class="col-auto align-self-center">
+                <!-- 材料更新 -->
+                <form
+                  class="d-flex align-items-center gap-2"
+                  th:action="@{/recipe/ingredient/update}"
+                  method="post"
+                >
+                  <input type="hidden" name="id" th:value="${ingredient.id}" />
+                  <input
+                    type="hidden"
+                    name="recipeId"
+                    th:value="${ingredient.recipeId}"
+                  />
+                  <div class="col-auto">
+                    <div>
+                      <input
+                        class="form-control ingredient-name-input"
+                        type="text"
+                        name="ingredientName"
+                        th:value="${ingredient.ingredientName}"
+                        placeholder="材料名"
+                      />
+                    </div>
+                    <div
+                      class="text-danger error-message"
+                      th:text="${ingredient.ingredientNameError}"
+                    ></div>
+                  </div>
+                  <div class="col-auto">
+                    <div>
+                      <input
+                        class="form-control ingredient-amount-input"
+                        name="amount"
+                        th:value="${ingredient.amount}"
+                        placeholder="分量"
+                      />
+                    </div>
+                    <div
+                      class="text-danger error-message"
+                      th:text="${ingredient.amountError}"
+                    ></div>
+                  </div>
+                  <div class="col-auto">
+                    <div>
+                      <input
+                        class="form-control ingredient-unit-input"
+                        name="unit"
+                        th:value="${ingredient.unit}"
+                        placeholder="単位"
+                      />
+                    </div>
+                    <div
+                      class="text-danger error-message"
+                      th:text="${ingredient.unitError}"
+                    ></div>
+                  </div>
+                  <div class="col-auto align-self-center">
+                    <button
+                      type="submit"
+                      class="btn btn-primary btn-sm recipe-action-button"
+                    >
+                      保存
+                    </button>
+                  </div>
+                </form>
+                <form
+                  class="align-self-center"
+                  th:action="@{/recipe/ingredient/delete}"
+                  onsubmit="return confirm('この材料を削除しますか？');"
+                  method="post"
+                >
+                  <input type="hidden" name="id" th:value="${ingredient.id}" />
+                  <input
+                    type="hidden"
+                    name="recipeId"
+                    th:value="${ingredient.recipeId}"
+                  />
                   <button
                     type="submit"
                     class="btn btn-danger btn-sm recipe-action-button"
                   >
                     削除
                   </button>
+                </form>
+              </div>
+              <!-- 材料追加 -->
+              <form
+                class="d-flex align-items-start gap-2"
+                th:action="@{/recipe/ingredient/insert}"
+                method="post"
+              >
+                <input
+                  type="hidden"
+                  name="recipeId"
+                  th:value="${recipe.ingredientForm.recipeId}"
+                />
+                <div class="col-auto ingredient-field">
+                  <input
+                    class="form-control ingredient-name-input"
+                    type="text"
+                    name="ingredientName"
+                    th:value="${recipe.ingredientForm.ingredientName}"
+                    placeholder="材料名"
+                  />
+                  <div
+                    class="text-danger error-message"
+                    th:text="${recipe.ingredientForm.ingredientNameError}"
+                  ></div>
+                </div>
+                <div class="col-auto ingredient-field">
+                  <input
+                    class="form-control ingredient-amount-input"
+                    type="text"
+                    name="amount"
+                    th:value="${recipe.ingredientForm.amount}"
+                    placeholder="分量"
+                  />
+                  <div
+                    class="text-danger error-message"
+                    th:text="${recipe.ingredientForm.amountError}"
+                  ></div>
+                </div>
+                <div class="col-auto ingredient-field">
+                  <input
+                    class="form-control ingredient-unit-input"
+                    type="text"
+                    name="unit"
+                    th:value="${recipe.ingredientForm.unit}"
+                    placeholder="単位"
+                  />
+                  <div
+                    class="text-danger error-message"
+                    th:text="${recipe.ingredientForm.unitError}"
+                  ></div>
+                </div>
+                <div class="col-auto button-field">
+                  <button
+                    type="submit"
+                    class="btn btn-success recipe-action-button"
+                  >
+                    材料追加
+                  </button>
+                </div>
+              </form>
+              <!-- 調理手順一覧 -->
+              <h5 class="border-bottom pb-2 mt-4">🍛 調理手順</h5>
+              <div
+                class="d-flex align-items-start gap-2 mb-2 flex-wrap"
+                th:each="step : ${recipe.recipeSteps}"
+              >
+                <!-- 調理手順更新 -->
+                <form
+                  class="d-flex align-items-center gap-2"
+                  th:action="@{/recipe/recipeStep/update}"
+                  method="post"
+                >
+                  <input type="hidden" name="id" th:value="${step.id}" />
+                  <input
+                    type="hidden"
+                    name="recipeId"
+                    th:value="${step.recipeId}"
+                    placeholder="レシピID"
+                  />
+                  <div class="col-auto">
+                    <div>
+                      <input
+                        class="form-control recipe-step-number"
+                        type="number"
+                        name="stepNo"
+                        th:value="${step.stepNo}"
+                        placeholder="手順番号"
+                      />
+                    </div>
+                    <div
+                      class="text-danger error-message"
+                      th:text="${step.stepNoError}"
+                    ></div>
+                  </div>
+                  <div class="col-auto">
+                    <div>
+                      <textarea
+                        class="form-control recipe-step-content"
+                        name="content"
+                        th:text="${step.content}"
+                        placeholder="手順内容"
+                      ></textarea>
+                    </div>
+                    <div
+                      class="text-danger error-message"
+                      th:text="${step.contentError}"
+                    ></div>
+                  </div>
+                  <div class="col-auto align-self-center">
+                    <button
+                      type="submit"
+                      class="btn btn-primary btn-sm recipe-action-button"
+                    >
+                      保存
+                    </button>
+                  </div>
+                </form>
+                <form
+                  class="align-self-center"
+                  onsubmit="return confirm('手順を削除しますか？');"
+                  th:action="@{/recipe/recipeStep/delete}"
+                  method="post"
+                >
+                  <input type="hidden" name="id" th:value="${step.id}" />
+                  <input
+                    type="hidden"
+                    name="recipeId"
+                    th:value="${step.recipeId}"
+                  />
+                  <div class="col-auto align-self-center">
+                    <button
+                      type="submit"
+                      class="btn btn-danger btn-sm recipe-action-button"
+                    >
+                      削除
+                    </button>
+                  </div>
+                </form>
+              </div>
+              <!-- 手順追加 -->
+              <form
+                class="d-flex align-items-start gap-2"
+                th:action="@{/recipe/recipeStep/insert}"
+                method="post"
+              >
+                <input
+                  type="hidden"
+                  name="recipeId"
+                  th:value="${recipe.recipeStepForm.recipeId}"
+                />
+                <div class="col-auto">
+                  <input
+                    class="form-control recipe-step-number"
+                    type="number"
+                    name="stepNo"
+                    th:value="${recipe.recipeStepForm.stepNo}"
+                    placeholder="番号"
+                  />
+                  <div
+                    class="text-danger error-message"
+                    th:text="${recipe.recipeStepForm.stepNoError}"
+                  ></div>
+                </div>
+
+                <div class="col-auto">
+                  <textarea
+                    class="form-control recipe-step-content"
+                    name="content"
+                    th:text="${recipe.recipeStepForm.content}"
+                    placeholder="手順"
+                  ></textarea>
+                  <div
+                    class="text-danger error-message"
+                    th:text="${recipe.recipeStepForm.contentError}"
+                  ></div>
+                </div>
+                <div class="col-auto">
+                  <button
+                    type="submit"
+                    class="btn btn-success recipe-action-button"
+                  >
+                    手順追加
+                  </button>
                 </div>
               </form>
             </div>
-            <!-- 手順追加 -->
-            <form
-              class="d-flex align-items-start gap-2"
-              th:action="@{/recipe/recipeStep/insert}"
-              method="post"
-            >
-              <input
-                type="hidden"
-                name="recipeId"
-                th:value="${recipe.recipeStepForm.recipeId}"
-              />
-              <div class="col-auto">
+            <!-- レシピ基本情報編集 -->
+            <div th:id="'recipe-edit-' + ${recipe.id}" style="display: none">
+              <h5 class="border-bottom pb-2 mt-4">基本情報編集</h5>
+              <form
+                th:action="@{/recipe/update}"
+                th:object="${recipeUpdateForm}"
+                method="post"
+                class="col-md-6"
+              >
                 <input
-                  class="form-control recipe-step-number"
-                  type="number"
-                  name="stepNo"
-                  th:value="${recipe.recipeStepForm.stepNo}"
-                  placeholder="番号"
+                  type="hidden"
+                  th:id="'recipe-id-' + ${recipe.id}"
+                  th:field="*{id}"
                 />
-                <div
-                  class="text-danger error-message"
-                  th:text="${recipe.recipeStepForm.stepNoError}"
-                ></div>
-              </div>
 
-              <div class="col-auto">
-                <textarea
-                  class="form-control recipe-step-content"
-                  name="content"
-                  th:text="${recipe.recipeStepForm.content}"
-                  placeholder="手順"
-                ></textarea>
-                <div
-                  class="text-danger error-message"
-                  th:text="${recipe.recipeStepForm.contentError}"
-                ></div>
-              </div>
-              <div class="col-auto">
-                <button
-                  type="submit"
-                  class="btn btn-success recipe-action-button"
-                >
-                  手順追加
-                </button>
-              </div>
-            </form>
-            <!-- レシピ削除 -->
-            <div class="mt-4 pt-3 border-top">
+                <div class="mb-3">
+                  <label class="form-label">レシピ名</label>
+                  <input
+                    type="text"
+                    th:id="'recipe-name-' + ${recipe.id}"
+                    th:field="*{recipeName}"
+                    class="form-control"
+                  />
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">調理時間</label>
+                  <input
+                    type="number"
+                    th:id="'recipe-cookingTime-' + ${recipe.id}"
+                    th:field="*{cookingTime}"
+                    class="form-control"
+                  />
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">評価</label>
+                  <select
+                    th:field="*{evaluation}"
+                    th:id="'recipe-evaluation-' + ${recipe.id}"
+                    class="form-select"
+                  >
+                    <option value="1">★☆☆☆☆</option>
+                    <option value="2">★★☆☆☆</option>
+                    <option value="3">★★★☆☆</option>
+                    <option value="4">★★★★☆</option>
+                    <option value="5">★★★★★</option>
+                  </select>
+                </div>
+                <div class="d-flex gap-2">
+                  <button
+                    type="submit"
+                    class="btn btn-primary recipe-action-button"
+                  >
+                    保存
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-secondary recipe-action-button"
+                    th:onclick="'showRecipeDetail(' + ${recipe.id} + ')'"
+                  >
+                    詳細に戻る
+                  </button>
+                </div>
+              </form>
+            </div>
+            <div class="mt-4 pt-3 border-top d-flex gap-2">
+              <!-- レシピ基本情報編集 -->
+              <button
+                type="button"
+                class="btn btn-primary recipe-action-button"
+                th:onclick="'showRecipeEdit(this, ' + ${recipe.id} + ')'"
+                th:data-recipe-name="${recipe.recipeName}"
+                th:data-cooking-time="${recipe.cookingTime}"
+                th:data-evaluation="${recipe.evaluation}"
+              >
+                基本情報を編集
+              </button>
+              <!-- レシピ削除 -->
               <form
                 th:action="@{/recipe/delete}"
                 method="post"
@@ -470,6 +548,35 @@
           }
         });
       });
+    </script>
+    <script>
+      function showRecipeEdit(button, recipeId) {
+        const recipeName = button.dataset.recipeName;
+        const cookingTime = button.dataset.cookingTime;
+        const evaluation = button.dataset.evaluation;
+
+        document.getElementById("recipe-id-" + recipeId).value = recipeId;
+        document.getElementById("recipe-name-" + recipeId).value = recipeName;
+        document.getElementById("recipe-cookingTime-" + recipeId).value =
+          cookingTime;
+        document.getElementById("recipe-evaluation-" + recipeId).value =
+          evaluation;
+
+        document.getElementById("recipe-detail-" + recipeId).style.display =
+          "none";
+
+        document.getElementById("recipe-edit-" + recipeId).style.display =
+          "block";
+      }
+    </script>
+    <script>
+      function showRecipeDetail(recipeId) {
+        document.getElementById("recipe-edit-" + recipeId).style.display =
+          "none";
+
+        document.getElementById("recipe-detail-" + recipeId).style.display =
+          "block";
+      }
     </script>
   </body>
 </html>
