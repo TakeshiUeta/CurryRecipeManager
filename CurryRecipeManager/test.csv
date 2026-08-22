@@ -1,0 +1,7 @@
+[RECIPE]
+recipe_name,cooking_time,evaluation
+無水カレー,30,5
+
+[STEP]
+step_no,content
+1,鶏肉を切る

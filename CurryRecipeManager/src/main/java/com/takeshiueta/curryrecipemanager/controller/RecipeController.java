@@ -1,5 +1,6 @@
 package com.takeshiueta.curryrecipemanager.controller;
 
+import java.io.IOException;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -11,12 +12,16 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.multipart.MultipartFile;
 
 import com.takeshiueta.curryrecipemanager.dto.RecipeDetailDto;
+import com.takeshiueta.curryrecipemanager.dto.RecipeImportDto;
 import com.takeshiueta.curryrecipemanager.dto.RecipeListDto;
 import com.takeshiueta.curryrecipemanager.form.IngredientForm;
 import com.takeshiueta.curryrecipemanager.form.RecipeForm;
 import com.takeshiueta.curryrecipemanager.form.RecipeStepForm;
+import com.takeshiueta.curryrecipemanager.parser.RecipeImportParser;
 import com.takeshiueta.curryrecipemanager.service.CommonService;
 import com.takeshiueta.curryrecipemanager.service.RecipeService;
 
@@ -32,7 +37,9 @@ public class RecipeController {
 	private RecipeService recipeService;
 	@Autowired
 	private CommonService commonService;
-
+	@Autowired
+	private RecipeImportParser parser;
+	
 	// レシピ一覧画面遷移
 	@GetMapping("/sc101recipe-list")
 	public String getSc101recipeList(@RequestParam(required = false) Integer openRecipeId, Model model) {
@@ -346,4 +353,11 @@ public class RecipeController {
 		return "redirect:/recipe/sc101recipe-list?openRecipeId=" + recipeId;
 	}
 
+	@PostMapping("/import")
+	@ResponseBody
+	public List<RecipeImportDto> importRecipe(
+	        @RequestParam("file") MultipartFile file) throws IOException {
+
+	    return parser.parse(file.getInputStream());
+	}
 }
