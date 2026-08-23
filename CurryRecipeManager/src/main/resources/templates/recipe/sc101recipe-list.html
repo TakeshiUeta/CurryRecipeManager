@@ -20,6 +20,69 @@
       <div class="mt-5 mb-4 border-bottom pb-2">
         <h3>📖 レシピ一覧</h3>
       </div>
+      <!-- CSV/TSVインポート -->
+      <div class="card shadow-sm mt-4 recipe-card col-md-9 mx-auto">
+        <div class="card-header bg-success-subtle text-success">
+          <h3 class="mb-0">📥 レシピインポート</h3>
+        </div>
+
+        <form
+          th:action="@{/recipe/import}"
+          method="post"
+          enctype="multipart/form-data"
+        >
+          <div class="card-body">
+            <div class="mb-3">
+              <label for="importFile" class="form-label">
+                CSV / TSVファイル
+              </label>
+
+              <input
+                type="file"
+                id="importFile"
+                name="file"
+                class="form-control"
+                accept=".csv,.tsv"
+                required
+              />
+            </div>
+
+            <button type="submit" class="btn btn-success recipe-action-button">
+              インポート
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- インポート結果 -->
+      <div
+        th:if="${importResult != null}"
+        class="alert alert-info col-md-11 mx-auto mb-4"
+      >
+        <h5 class="alert-heading">📥 インポート結果</h5>
+
+        <p class="mb-2">
+          登録成功：
+          <strong th:text="${importResult.successCount}"></strong> 件
+          <br />
+          登録失敗：
+          <strong th:text="${importResult.failureCount}"></strong> 件
+        </p>
+
+        <!-- 失敗レシピ一覧 -->
+        <div th:if="${importResult.failureCount > 0}">
+          <hr />
+          <h6>登録に失敗したレシピ</h6>
+
+          <ul class="mb-0">
+            <li th:each="error : ${importResult.errors}">
+              <strong th:text="${error.recipeName}"></strong>
+              ：
+              <span th:text="${error.message}"></span>
+            </li>
+          </ul>
+        </div>
+      </div>
       <div
         class="card shadow-sm mb-4 recipe-card col-md-11 mx-auto"
         th:each="recipe : ${recipeList.recipes}"
