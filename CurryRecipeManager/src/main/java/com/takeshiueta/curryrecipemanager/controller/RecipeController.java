@@ -14,7 +14,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import com.takeshiueta.curryrecipemanager.dto.ImportResult;
 import com.takeshiueta.curryrecipemanager.dto.RecipeDetailDto;
 import com.takeshiueta.curryrecipemanager.dto.RecipeImportDto;
 import com.takeshiueta.curryrecipemanager.dto.RecipeListDto;
@@ -23,6 +25,7 @@ import com.takeshiueta.curryrecipemanager.form.RecipeForm;
 import com.takeshiueta.curryrecipemanager.form.RecipeStepForm;
 import com.takeshiueta.curryrecipemanager.parser.RecipeImportParser;
 import com.takeshiueta.curryrecipemanager.service.CommonService;
+import com.takeshiueta.curryrecipemanager.service.RecipeImportService;
 import com.takeshiueta.curryrecipemanager.service.RecipeService;
 
 import jakarta.validation.Valid;
@@ -38,8 +41,10 @@ public class RecipeController {
 	@Autowired
 	private CommonService commonService;
 	@Autowired
+	private RecipeImportService importService;
+	@Autowired
 	private RecipeImportParser parser;
-	
+
 	// レシピ一覧画面遷移
 	@GetMapping("/sc101recipe-list")
 	public String getSc101recipeList(@RequestParam(required = false) Integer openRecipeId, Model model) {
@@ -52,7 +57,7 @@ public class RecipeController {
 		model.addAttribute("recipeUpdateForm", new RecipeForm());
 		// アコーディオン開閉用レシピId
 		model.addAttribute("openRecipeId", openRecipeId);
-		//バリデーションエラーフラグ（レシピ編集フォーム表示保持）
+		// バリデーションエラーフラグ（レシピ編集フォーム表示保持）
 		boolean editMode = false;
 		model.addAttribute("editMode", editMode);
 		// 画面遷移
@@ -72,7 +77,7 @@ public class RecipeController {
 			model.addAttribute("recipeForm", form);
 			// レシピ更新用フォーム
 			model.addAttribute("recipeUpdateForm", new RecipeForm());
-			//バリデーションエラーフラグ（レシピ編集フォーム表示保持）
+			// バリデーションエラーフラグ（レシピ編集フォーム表示保持）
 			boolean editMode = false;
 			model.addAttribute("editMode", editMode);
 			// 画面遷移
@@ -99,7 +104,7 @@ public class RecipeController {
 			model.addAttribute("recipeUpdateForm", form);
 			// アコーディオン用レシピIDを保持
 			model.addAttribute("openRecipeId", form.getId());
-			//バリデーションエラーフラグ（レシピ編集フォーム表示保持）
+			// バリデーションエラーフラグ（レシピ編集フォーム表示保持）
 			boolean editMode = true;
 			model.addAttribute("editMode", editMode);
 			// 画面遷移
@@ -108,7 +113,7 @@ public class RecipeController {
 		// レシピId存在チェック
 		commonService.checkRecipeExists(form.getId());
 
-		//更新
+		// 更新
 		recipeService.recipeUpdate(form);
 		// 画面遷移
 		return "redirect:/recipe/sc101recipe-list?openRecipeId=" + form.getId();
@@ -160,10 +165,10 @@ public class RecipeController {
 			model.addAttribute("recipeUpdateForm", new RecipeForm());
 			// アコーディオン用レシピIDを保持
 			model.addAttribute("openRecipeId", form.getRecipeId());
-			//バリデーションエラーフラグ（レシピ編集フォーム表示保持）
+			// バリデーションエラーフラグ（レシピ編集フォーム表示保持）
 			boolean editMode = false;
 			model.addAttribute("editMode", editMode);
-			//画面遷移
+			// 画面遷移
 			return "recipe/sc101recipe-list";
 		}
 		// レシピId存在チェック
@@ -215,7 +220,7 @@ public class RecipeController {
 			model.addAttribute("recipeUpdateForm", new RecipeForm());
 			// アコーディオン用レシピIDを保持
 			model.addAttribute("openRecipeId", form.getRecipeId());
-			//バリデーションエラーフラグ（レシピ編集フォーム表示保持）
+			// バリデーションエラーフラグ（レシピ編集フォーム表示保持）
 			boolean editMode = false;
 			model.addAttribute("editMode", editMode);
 			// 画面遷移
@@ -271,7 +276,7 @@ public class RecipeController {
 			model.addAttribute("recipeUpdateForm", new RecipeForm());
 			// アコーディオン用レシピIDを保持
 			model.addAttribute("openRecipeId", form.getRecipeId());
-			//バリデーションエラーフラグ（レシピ編集フォーム表示保持）
+			// バリデーションエラーフラグ（レシピ編集フォーム表示保持）
 			boolean editMode = false;
 			model.addAttribute("editMode", editMode);
 			// 画面遷移
@@ -326,7 +331,7 @@ public class RecipeController {
 			model.addAttribute("recipeUpdateForm", new RecipeForm());
 			// アコーディオン用レシピIDを保持
 			model.addAttribute("openRecipeId", form.getRecipeId());
-			//バリデーションエラーフラグ（レシピ編集フォーム表示保持）
+			// バリデーションエラーフラグ（レシピ編集フォーム表示保持）
 			boolean editMode = false;
 			model.addAttribute("editMode", editMode);
 			// 画面遷移
@@ -353,11 +358,13 @@ public class RecipeController {
 		return "redirect:/recipe/sc101recipe-list?openRecipeId=" + recipeId;
 	}
 
+	// インポートファイル情報登録
 	@PostMapping("/import")
-	@ResponseBody
-	public List<RecipeImportDto> importRecipe(
-	        @RequestParam("file") MultipartFile file) throws IOException {
-
-	    return parser.parse(file.getInputStream());
+	public String importRecipe(@RequestParam("file") MultipartFile file,RedirectAttributes redirectAttributes) throws IOException {
+			List<RecipeImportDto> dtos = parser.parse(file.getInputStream());
+			ImportResult result= importService.importFileInsert(dtos);
+			redirectAttributes.addFlashAttribute("importResult", result);
+			// 画面遷移
+			return "redirect:/recipe/sc101recipe-list";
 	}
 }
