@@ -60,7 +60,7 @@ insert into recipe_step(
 (2,3,'完成'), 
 (3,1,'保留'), 
 (3,2,'保留'), 
-(3,3,'完成'); 
+(3,3,'完成');
 
 /**調理結果*/
 insert into cooking_result(
