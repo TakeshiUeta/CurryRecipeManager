@@ -16,6 +16,8 @@ public class Recipe {
     private Integer cookingTime;
     /** レシピの総合評価（1～5） */
     private Integer evaluation;
+    /**ファイルパス*/
+    private String imagePath;
     /** 登録日時 */
     private LocalDateTime createdAt;
     /** 更新日時 */
@@ -30,6 +32,7 @@ public class Recipe {
             String recipeName,
             Integer cookingTime,
             Integer evaluation,
+            String imagePath,
             LocalDateTime createdAt,
             LocalDateTime updatedAt) {
 
@@ -37,6 +40,7 @@ public class Recipe {
         this.recipeName = recipeName;
         this.cookingTime = cookingTime;
         this.evaluation = evaluation;
+        this.imagePath = imagePath;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
     }

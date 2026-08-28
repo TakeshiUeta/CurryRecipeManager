@@ -12,7 +12,8 @@
 		<id column="id" property="id" />
 		<result column="recipe_name" property="recipeName" />
 		<result column="cooking_time" property="cookingTime" />
-		<result column="evaluation" property="evaluation"></result>
+		<result column="evaluation" property="evaluation" />
+		<result column="image_path" property="imagePath" />
 		<result column="created_at" property="createdAt" />
 		<result column="updated_at" property="updatedAt" />
 	</resultMap>
@@ -72,7 +73,16 @@
 		recipe_name = #{recipeName}
 		,cooking_time = #{cookingTime}
 		,evaluation = #{evaluation}
-		WHERE id = #{id}
+		WHERE id =
+		#{id}
+	</update>
+
+	<!--画像ファイルパス更新 -->
+	<update id="updateImagePath">
+		UPDATE recipe SET
+		image_path = #{imagePath}
+		WHERE id =
+		#{id}
 	</update>
 
 	<!--レシピ1件削除 -->

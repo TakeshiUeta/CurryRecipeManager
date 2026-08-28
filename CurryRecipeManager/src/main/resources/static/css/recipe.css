@@ -71,7 +71,13 @@
 .recipe-form-input {
   max-width: 400px;
 }
-
+.recipe-image {
+  max-width: 400px;
+  max-height: 300px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
 /* ==========================
    ボタン
    ========================== */

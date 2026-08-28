@@ -161,6 +161,9 @@
                   >★☆☆☆☆</span
                 >
               </p>
+              <div class="d-flex justify-content-center mb-3">
+                <img th:src="${recipe.imagePath}" class="recipe-image" />
+              </div>
               <form
                 th:action="@{/cooking-result/sc102cooking-result}"
                 method="get"

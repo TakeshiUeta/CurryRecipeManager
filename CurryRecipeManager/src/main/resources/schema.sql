@@ -13,6 +13,8 @@ CREATE TABLE IF NOT EXISTS recipe (
     cooking_time INTEGER NOT NULL,
     /** 自己評価（1～5） */
     evaluation INTEGER CHECK (evaluation BETWEEN 1 AND 5),
+    /**画像ファイルパス*/
+    image_path VARCHAR,
     /** 登録日時 */
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL, 
 	/** 更新日時 */

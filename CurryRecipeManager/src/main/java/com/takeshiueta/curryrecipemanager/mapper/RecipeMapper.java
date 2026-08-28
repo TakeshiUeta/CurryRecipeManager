@@ -30,6 +30,9 @@ public interface RecipeMapper {
 	/** レシピ1件更新 */
 	public void updateOne(Recipe recipe);
 
+	/** 画像ファイルパス更新 */
+	public void updateImagePath(Recipe recipe);
+
 	/** レシピ1件削除 */
 	public void deleteOne(Integer id);
 }

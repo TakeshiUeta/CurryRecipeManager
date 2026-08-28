@@ -18,6 +18,8 @@ public class RecipeDetailDto {
 	private String recipeName;
 	/** 調理時間(分) */
 	private Integer cookingTime;
+	/**画像パス*/
+	private String imagePath;
 	/** 材料リスト */
 	private List<IngredientForm> ingredients;
 	/** 調理手順リスト */

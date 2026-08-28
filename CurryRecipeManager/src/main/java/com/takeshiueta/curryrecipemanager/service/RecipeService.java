@@ -59,6 +59,8 @@ public class RecipeService {
 			String recipeName = recipe.getRecipeName();
 			// 調理時間(分)
 			Integer cookingTime = recipe.getCookingTime();
+			// 画像パス
+			String imagePath = recipe.getImagePath();
 			// 材料登録フォーム
 			IngredientForm ingredientForm = new IngredientForm();
 			ingredientForm.setRecipeId(recipeId);
@@ -83,6 +85,7 @@ public class RecipeService {
 			recipeDetail.setRecipeName(recipeName);
 			recipeDetail.setCookingTime(cookingTime);
 			recipeDetail.setEvaluation(evaluation);
+			recipeDetail.setImagePath(imagePath);
 			// 材料リスト
 			recipeDetail.setIngredients(ingredientForms);
 			// 調理手順リスト
